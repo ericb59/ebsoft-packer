@@ -24,8 +24,8 @@ const T = {
     window: 'Fenêtre', minimize: 'Réduire', zoom: 'Agrandir',
     help: 'Aide',
     helpItem: 'Aide d’EBSoft Packer',
-    website: 'Site ebsoft.studio',
-    aboutCopyright: '© EBSoft 2026 · ebsoft.studio — Le monstre qui croque les miettes de Mac',
+    website: 'Site d’EBSoft Packer (ebsoft.studio/packer)',
+    aboutCopyright: '© EBSoft 2026 · ebsoft.studio/packer — Le monstre qui croque les miettes de Mac',
 
     pickTitle: 'Qu’est-ce que je croque ?',
     pickMessage: 'Choisis des dossiers, des zips, ou des fichiers à envoyer par lien.',
@@ -110,8 +110,8 @@ const T = {
     window: 'Window', minimize: 'Minimize', zoom: 'Zoom',
     help: 'Help',
     helpItem: 'EBSoft Packer Help',
-    website: 'ebsoft.studio website',
-    aboutCopyright: '© EBSoft 2026 · ebsoft.studio — The monster that munches Mac crumbs',
+    website: 'EBSoft Packer website (ebsoft.studio/packer)',
+    aboutCopyright: '© EBSoft 2026 · ebsoft.studio/packer — The monster that munches Mac crumbs',
 
     pickTitle: 'What shall I munch?',
     pickMessage: 'Choose folders, zips, or files to send as a link.',

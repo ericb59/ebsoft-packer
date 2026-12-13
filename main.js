@@ -17,7 +17,7 @@ const secret = require('./src/secret');
 const update = require('./src/update');
 const { resolveLang, translator, rankIndex } = require('./src/i18n-main');
 
-const SITE = 'https://ebsoft.studio';
+const SITE = 'https://ebsoft.studio/packer/'; // page de l'app : présentation, téléchargement, nouveautés
 
 app.setName('EBSoft Packer');
 

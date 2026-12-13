@@ -1,0 +1,4 @@
+# EBSoft Packer — réglages Apache (hébergement OVH).
+# Pas de liste des fichiers d'un dossier : sans ce réglage, telechargements/mac/ serait visible tel quel.
+Options -Indexes
+DirectoryIndex index.php index.html
