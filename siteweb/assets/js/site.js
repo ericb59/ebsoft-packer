@@ -35,3 +35,13 @@
     }
   });
 })();
+
+// Un lien vers une question de la FAQ (#faq-b2…) l'ouvre directement.
+(() => {
+  const openFromHash = () => {
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'start' }); }
+  };
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+})();

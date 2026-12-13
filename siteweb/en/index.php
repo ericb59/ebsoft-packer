@@ -19,8 +19,8 @@ function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EBSoft Packer — the free Mac app that munches .DS_Store files and packs clean zips for Windows</title>
-  <meta name="description" content="EBSoft Packer is a free Mac app: its monster Grignotin removes .DS_Store, ._files and __MACOSX folders, fixes garbled accents in zips and builds clean zips for Windows. No ads, no account.">
-  <meta name="keywords" content="DS_Store, __MACOSX, remove .DS_Store, zip for Windows from Mac, clean zip, AppleDouble, macOS hidden files, USB drive Mac Windows, free Mac app">
+  <meta name="description" content="EBSoft Packer is a free Mac app: its monster Grignotin removes .DS_Store, ._files and __MACOSX folders, builds clean zips for Windows and shares your files as links through your own S3 storage. No ads, no account.">
+  <meta name="keywords" content="DS_Store, __MACOSX, remove .DS_Store, zip for Windows from Mac, clean zip, AppleDouble, macOS hidden files, USB drive Mac Windows, S3 file sharing, Backblaze B2, free Mac app">
   <meta name="author" content="EBSoft">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#ffd84d">
@@ -99,7 +99,8 @@ function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
       { "@type": "Question", "name": "Can the app delete my real files?", "acceptedAnswer": { "@type": "Answer", "text": "No. It only touches technical files left by macOS and Windows. Useful hidden files such as .git, .env or .htaccess are kept by default. When a zip is repaired, the original goes to the Trash." } },
       { "@type": "Question", "name": "Why does macOS say it can’t verify the app?", "acceptedAnswer": { "@type": "Answer", "text": "EBSoft Packer is free and is not notarized by Apple. On first launch, open System Settings, Privacy & Security, then click “Open Anyway”." } },
       { "@type": "Question", "name": "Does it work on an Intel Mac?", "acceptedAnswer": { "@type": "Answer", "text": "The current version is built for Apple Silicon Macs (M1 and later) running macOS 13 Ventura or later." } },
-      { "@type": "Question", "name": "Does “send as a link” go through your servers?", "acceptedAnswer": { "@type": "Answer", "text": "No. The app uploads the file to your own S3-compatible storage (Amazon S3, Backblaze B2, Cloudflare R2, Scaleway, OVH…). The link expires after the chosen time and the file is then deleted." } }
+      { "@type": "Question", "name": "Does “send as a link” go through your servers?", "acceptedAnswer": { "@type": "Answer", "text": "No. The app uploads the file to your own S3-compatible storage (Amazon S3, Backblaze B2, Cloudflare R2, Scaleway, OVH…). The link expires after the chosen time and the file is then deleted." } },
+      { "@type": "Question", "name": "How do I create free S3 storage with Backblaze B2?", "acceptedAnswer": { "@type": "Answer", "text": "Create a B2 Cloud Storage account on backblaze.com (first 10 GB free), then a private bucket and note its region from the Endpoint (for example us-west-004). Create a Read and Write application key restricted to that bucket. In EBSoft Packer, open Settings, S3 upload & sharing, Set up: choose Backblaze B2, enter the region, bucket, keyID and applicationKey, then click Test." } }
     ]
   }
   </script>
@@ -182,24 +183,42 @@ function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
     <section id="how">
       <div class="wrap">
         <div class="center">
-          <h2>Drop a folder. <em>Pick a button.</em> That’s it.</h2>
-          <p class="sub">Drop folders, zips or files anywhere on the window, on the Dock icon or in the menu bar. Grignotin counts the crumbs, then you choose:</p>
+          <h2>Three things, <em>done right</em></h2>
+          <p class="sub">Drop folders, zips or files on the window, on the Dock icon or in the menu bar. Grignotin counts the crumbs, then you choose what he does with them.</p>
         </div>
         <div class="actions3">
-          <div class="card act tomato tilt-l">
+          <div class="card act tomato">
             <span class="ico" aria-hidden="true">🧹</span>
-            <h3>Munch the crumbs</h3>
-            <p>Cleans the folder itself, subfolders included. Perfect before copying to a USB drive or a shared disk.</p>
+            <h3>1. Munch the crumbs</h3>
+            <p>The folder is cleaned in place, subfolders included.</p>
+            <ul class="ticks">
+              <li>Removes <code>.DS_Store</code>, <code>._files</code>, <code>__MACOSX</code>, <code>Icon⏎</code> and the other macOS technical files.</li>
+              <li>Also eats Windows crumbs: <code>Thumbs.db</code>, <code>desktop.ini</code>…</li>
+              <li>Never touches your real files, nor useful hidden files (<code>.git</code>, <code>.env</code>…).</li>
+              <li>Perfect before copying to a USB drive, a shared disk or a server.</li>
+            </ul>
           </div>
           <div class="card act mint">
             <span class="ico" aria-hidden="true">📦</span>
-            <h3>Pack a clean zip</h3>
-            <p>Your folder isn’t touched: the ZIP-O-MATIC 3000 builds a crumb-free zip next to it, with names Windows can read.</p>
+            <h3>2. Build a clean zip</h3>
+            <p>Your folder stays untouched: the ZIP-O-MATIC 3000 builds a zip next to it.</p>
+            <ul class="ticks">
+              <li>No junk files in the archive.</li>
+              <li>Accents readable on Windows: no more <code>CafeÌ</code>.</li>
+              <li>Forbidden characters (<code>? * : |</code>…) and Windows reserved names fixed inside the zip.</li>
+              <li>A zip already made with the Finder? Drop it: it gets repaired.</li>
+            </ul>
           </div>
-          <div class="card act sky tilt-r">
+          <div class="card act sky">
             <span class="ico" aria-hidden="true">🚀</span>
-            <h3>Send as a link</h3>
-            <p>The rocket uploads the file to <em>your</em> S3 storage and gives you a link that expires on its own (1 h, 24 h, 3 days or 7 days).</p>
+            <h3>3. Share as a link</h3>
+            <p>The file, zip or folder goes to your online storage, and you get a link to send.</p>
+            <ul class="ticks">
+              <li>The link lasts 1 h, 24 h, 3 days or 7 days; then the app deletes the file from the storage.</li>
+              <li>Send it by Mail with your message, copy the link or use the macOS share menu.</li>
+              <li>The recipient installs nothing: one click and the download starts.</li>
+            </ul>
+            <p class="need"><strong>You provide: your own S3-compatible storage</strong> (Backblaze B2, Amazon S3, Cloudflare R2, Scaleway, OVHcloud, Wasabi…). The app has no server: your files only go through your storage. <a href="#faq-b2">Create free storage with Backblaze B2</a></p>
           </div>
         </div>
       </div>
@@ -224,14 +243,11 @@ function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
         <h2>Small monster, <em>big features</em></h2>
         <p class="sub">Behind the goofy face is a real work tool for designers, developers, teachers and anyone who swaps files with PCs.</p>
         <div class="features">
-          <div class="card feat"><h3><span aria-hidden="true">🔧</span>Fixes Finder zips</h3><p>Drop an existing zip: it’s repaired in place (goodbye <code>__MACOSX</code> and unreadable accents) or copied cleanly.</p></div>
-          <div class="card feat"><h3><span aria-hidden="true">🪟</span>Windows-safe names</h3><p>Inside the zip, forbidden characters <code>? * : " &lt; &gt; |</code> and reserved names (<code>CON</code>, <code>NUL</code>…) are fixed. Your original folder stays untouched.</p></div>
-          <div class="card feat"><h3><span aria-hidden="true">🧦</span>Windows crumbs too</h3><p><code>Thumbs.db</code>, <code>desktop.ini</code>, <code>$RECYCLE.BIN</code>… The crumbs PCs leave behind get eaten as well.</p></div>
           <div class="card feat"><h3><span aria-hidden="true">🔑</span>Clean USB drives</h3><p>Plug in a drive: Grignotin offers to clean it, stop Spotlight from scattering its files there, then eject it.</p></div>
           <div class="card feat"><h3><span aria-hidden="true">🖱️</span>Finder right-click</h3><p>A “Munch with EBSoft Packer” Quick Action: select folders, right-click, off you go.</p></div>
-          <div class="card feat"><h3><span aria-hidden="true">☁️</span>Self-destructing links</h3><p>Upload to Amazon S3, Backblaze B2, Cloudflare R2, Scaleway, OVH… The file is deleted when the link expires. Email, copy the link or use the share menu.</p></div>
           <div class="card feat"><h3><span aria-hidden="true">📌</span>In the menu bar</h3><p>Drop folders on the little icon, even with the window closed. Grignotin chews while he works.</p></div>
           <div class="card feat"><h3><span aria-hidden="true">🕘</span>Recent packages</h3><p>Your last 10 zips stay close at hand: show in Finder, share, send as a link, move to the Trash.</p></div>
+          <div class="card feat"><h3><span aria-hidden="true">☁️</span>My uploads</h3><p>Find your active links with their expiry date, and remove a file from the storage early if needed.</p></div>
           <div class="card feat"><h3><span aria-hidden="true">✋</span>“Cancel” button</h3><p>Started a huge zip by mistake? Stop the machine: the half-made zip is thrown away, nothing else moves.</p></div>
         </div>
       </div>
@@ -295,19 +311,6 @@ function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
             </ul>
           </div>
         </div>
-        <h3 class="center" style="margin-top: 40px">10 illustrated scenes that change through the day</h3>
-        <div class="decors">
-          <img src="../assets/img/decors/cuisine.webp" alt="Scene: the kitchen" width="300" height="400" loading="lazy">
-          <img src="../assets/img/decors/usine.webp" alt="Scene: the package factory" width="300" height="400" loading="lazy">
-          <img src="../assets/img/decors/piquenique.webp" alt="Scene: the picnic" width="300" height="400" loading="lazy">
-          <img src="../assets/img/decors/bureau.webp" alt="Scene: the office" width="300" height="400" loading="lazy">
-          <img src="../assets/img/decors/espace.webp" alt="Scene: outer space" width="300" height="400" loading="lazy">
-          <img src="../assets/img/decors/tanniere.webp" alt="Scene: the den" width="300" height="400" loading="lazy">
-          <img src="../assets/img/decors/boulangerie.webp" alt="Scene: the bakery" width="300" height="400" loading="lazy">
-          <img src="../assets/img/decors/fete.webp" alt="Scene: the funfair" width="300" height="400" loading="lazy">
-          <img src="../assets/img/decors/hiver.webp" alt="Scene: the winter chalet" width="300" height="400" loading="lazy">
-          <img src="../assets/img/decors/ocean.webp" alt="Scene: under the sea" width="300" height="400" loading="lazy">
-        </div>
       </div>
     </section>
 
@@ -348,6 +351,17 @@ function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
           <details><summary>Why does macOS say it can’t verify the app?</summary><p>EBSoft Packer is free and isn’t notarized by Apple (that’s a paid service). On first launch, open System Settings → Privacy &amp; Security, then click “Open Anyway”. After that, you’re set.</p></details>
           <details><summary>Does it work on an Intel Mac?</summary><p>The current version is built for Apple Silicon Macs (M1 and later) running macOS 13 Ventura or later.</p></details>
           <details><summary>Does “send as a link” go through your servers?</summary><p>No. The app uploads the file to your own S3-compatible storage: Amazon S3, Backblaze B2, Cloudflare R2, Scaleway, OVH, Wasabi… The link expires after the time you choose (7 days at most) and the file is then deleted from the storage.</p></details>
+          <details id="faq-b2"><summary>How do I create free S3 storage with Backblaze B2?</summary>
+            <p>Backblaze B2 gives you the first 10 GB of storage: plenty for sharing zips now and then. It takes about 5 minutes.</p>
+            <ol class="steps">
+              <li><strong>Create a “B2 Cloud Storage” account</strong> on <a href="https://www.backblaze.com" rel="noopener">backblaze.com</a>. If you’re offered a region, pick the one closest to you (<em>EU Central</em> in Europe). Then confirm your email address.</li>
+              <li><strong>Create a bucket</strong>: B2 Cloud Storage → Buckets → <em>Create a Bucket</em>. Give it a unique name (for example <code>packer-camille-2026</code>) and keep it <em>Private</em>. Note the <em>Endpoint</em> line, for example <code>s3.us-west-004.backblazeb2.com</code>: the middle part, here <code>us-west-004</code>, is your region.</li>
+              <li><strong>Create an access key</strong>: Application Keys → <em>Add a New Application Key</em>. Name it, restrict it to your bucket, choose <em>Read and Write</em>, then <em>Create New Key</em>. Copy the <code>keyID</code> and the <code>applicationKey</code> right away: the second one will never be shown again.</li>
+              <li><strong>In EBSoft Packer</strong>: Settings → S3 upload &amp; sharing → <em>Set up</em>. Provider: <em>Backblaze B2</em>; Region: <code>us-west-004</code> (the service address fills itself in); Bucket: its name; Access Key ID: the keyID; Secret key: the applicationKey.</li>
+              <li>Click <strong>Test</strong>: Grignotin uploads a tiny file, checks the link, then deletes it. If everything’s fine, you’re ready!</li>
+            </ol>
+            <p class="note">Beyond the free tier, Backblaze charges for storage and part of the downloads: check their pricing. Since the app deletes each file when its link expires, your bucket stays almost empty.</p>
+          </details>
           <details><summary>My Mac asks for keychain access after an update. Is that normal?</summary><p>Yes. If you use “send as a link”, your secret key is encrypted by the macOS keychain. After an update, macOS may ask again: choose “Always Allow”.</p></details>
           <details><summary>Where can I find the source code?</summary><p>On GitHub: <a href="https://github.com/ericb59/ebsoft-packer">github.com/ericb59/ebsoft-packer</a>.</p></details>
         </div>
@@ -393,7 +407,7 @@ function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
       <div class="legal">
         <p>© 2026 EBSoft. EBSoft Packer, Grignotin and Grillotine are creations of EBSoft. Source code under the <a href="https://github.com/ericb59/ebsoft-packer/blob/main/LICENSE">MIT license</a>.</p>
         <p>Mac, macOS, Finder, AirDrop and Spotlight are trademarks of Apple Inc., registered in the U.S. and other countries. Windows is a trademark of Microsoft Corporation. Amazon S3 is a trademark of Amazon.com, Inc. Other trademarks mentioned belong to their respective owners. EBSoft Packer is not affiliated with or endorsed by Apple, Microsoft or Amazon.</p>
-        <p>Scene illustrations made with GPT Image; character voices generated with text-to-speech (OpenAI).</p>
+        <p>Illustrations made with GPT Image; character voices generated with text-to-speech (OpenAI).</p>
         <p>This site uses no cookies or trackers.</p>
       </div>
     </div>
