@@ -169,3 +169,7 @@ Le système est le même que celui d'EBSoftFTP.
   
   Les apps déjà installées verront la nouvelle version au démarrage suivant.
 
+
+## Licence
+
+Code source sous licence [MIT](LICENSE) © 2026 EBSoft : libre de l'utiliser, le modifier et le redistribuer, en gardant la mention de copyright.

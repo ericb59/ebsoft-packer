@@ -391,7 +391,7 @@ function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
         </div>
       </div>
       <div class="legal">
-        <p>© 2026 EBSoft. All rights reserved. EBSoft Packer, Grignotin and Grillotine are creations of EBSoft.</p>
+        <p>© 2026 EBSoft. EBSoft Packer, Grignotin and Grillotine are creations of EBSoft. Source code under the <a href="https://github.com/ericb59/ebsoft-packer/blob/main/LICENSE">MIT license</a>.</p>
         <p>Mac, macOS, Finder, AirDrop and Spotlight are trademarks of Apple Inc., registered in the U.S. and other countries. Windows is a trademark of Microsoft Corporation. Amazon S3 is a trademark of Amazon.com, Inc. Other trademarks mentioned belong to their respective owners. EBSoft Packer is not affiliated with or endorsed by Apple, Microsoft or Amazon.</p>
         <p>Scene illustrations made with GPT Image; character voices generated with text-to-speech (OpenAI).</p>
         <p>This site uses no cookies or trackers.</p>

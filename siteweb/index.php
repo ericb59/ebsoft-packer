@@ -389,7 +389,7 @@ function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
         </div>
       </div>
       <div class="legal">
-        <p>© 2026 EBSoft. Tous droits réservés. EBSoft Packer, Grignotin et Grillotine sont des créations d’EBSoft.</p>
+        <p>© 2026 EBSoft. EBSoft Packer, Grignotin et Grillotine sont des créations d’EBSoft. Code source sous <a href="https://github.com/ericb59/ebsoft-packer/blob/main/LICENSE">licence MIT</a>.</p>
         <p>Mac, macOS, Finder, AirDrop et Spotlight sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays. Windows est une marque de Microsoft Corporation. Amazon S3 est une marque d’Amazon.com, Inc. Les autres marques citées appartiennent à leurs propriétaires respectifs. EBSoft Packer n’est ni affiliée ni approuvée par Apple, Microsoft ou Amazon.</p>
         <p>Illustrations des décors créées avec GPT Image ; voix des personnages générées par synthèse vocale (OpenAI).</p>
         <p>Ce site n’utilise aucun cookie ni traceur.</p>

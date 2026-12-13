@@ -5,7 +5,7 @@
   "description": "Le monstre qui croque les miettes macOS et emballe des zips propres pour Windows.",
   "main": "main.js",
   "author": "EBSoft",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "start": "electron .",
