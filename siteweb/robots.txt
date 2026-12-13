@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /packer/tableau.php
+Disallow: /packer/stats.php
+Disallow: /packer/telecharger.php
+
+Sitemap: https://ebsoft.studio/packer/sitemap.xml

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'">
+  <title>EBSoft Packer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="bg" aria-hidden="true"><div class="bg-layer"></div><div class="bg-layer"></div></div>
+
+  <header class="titlebar">
+    <div class="brand"><span class="brand-eb">EBSoft</span> Packer</div>
+    <div class="title-tools">
+      <button id="btnHelp" class="round-btn" data-i18n-title="help" aria-label="Aide">i</button>
+      <button id="btnHistory" class="round-btn" data-i18n-title="historyTitle">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="bx-t" d="M3 8 L12 4 L21 8 L12 12 Z"/><path class="bx-l" d="M3 8 L12 12 L12 21 L3 17 Z"/><path class="bx-r" d="M12 12 L21 8 L21 17 L12 21 Z"/></svg>
+      </button>
+      <button id="statsBadge" class="stats-badge" data-i18n-title="statsTitle">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle class="chip" cx="8.5" cy="9" r="1.8"/><circle class="chip" cx="15" cy="8" r="1.5"/><circle class="chip" cx="13" cy="14.5" r="1.9"/><circle class="chip" cx="7.5" cy="15" r="1.3"/></svg>
+        <span id="statsCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="stage">
+      <div id="speech" class="bubble">…</div>
+
+      <svg id="monster" data-state="idle" data-rank="0" viewBox="0 0 300 300" aria-label="Grignotin">
+        <defs>
+          <radialGradient id="bodyGrad" cx="38%" cy="28%" r="80%">
+            <stop offset="0" stop-color="#b9a0ff"/>
+            <stop offset="0.6" stop-color="#8a5cff"/>
+            <stop offset="1" stop-color="#6b3cf0"/>
+          </radialGradient>
+          <linearGradient id="hornGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffe08a"/>
+            <stop offset="1" stop-color="#ffb347"/>
+          </linearGradient>
+          <radialGradient id="bodyGradG" cx="38%" cy="28%" r="80%">
+            <stop offset="0" stop-color="#a8f5e6"/>
+            <stop offset="0.6" stop-color="#36ccb6"/>
+            <stop offset="1" stop-color="#17a593"/>
+          </radialGradient>
+          <linearGradient id="hornGradG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffd3e5"/>
+            <stop offset="1" stop-color="#ff86b8"/>
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff1a8"/>
+            <stop offset="1" stop-color="#ffbf3d"/>
+          </linearGradient>
+        </defs>
+
+        <ellipse class="m-shadow" cx="150" cy="290" rx="96" ry="9"/>
+
+        <g class="m-all">
+          <!-- Rang 5 : cape de légende -->
+          <g class="acc acc-cape">
+            <path d="M70 120 C 40 170, 22 240, 18 284 L 282 284 C 278 240, 260 170, 230 120 Z"/>
+            <path class="cape-in" d="M84 132 C 60 180, 44 236, 40 276 L 260 276 C 256 236, 240 180, 216 132 Z"/>
+          </g>
+          <g class="m-feet">
+            <ellipse cx="106" cy="276" rx="32" ry="15"/>
+            <ellipse cx="194" cy="276" rx="32" ry="15"/>
+          </g>
+          <g class="arm arm-l">
+            <!-- Rang 3 : fourchette géante -->
+            <g class="acc acc-fork">
+              <rect x="20" y="128" width="9" height="96" rx="4"/>
+              <path d="M10 92 L 10 122 Q 10 136 24 136 Q 38 136 38 122 L 38 92 L 33 92 L 33 120 L 28 120 L 28 92 L 22 92 L 22 120 L 16 120 L 16 92 Z"/>
+            </g>
+            <path d="M48 170 C 18 160, 8 196, 26 210 C 38 219, 52 208, 54 196"/>
+          </g>
+          <g class="arm arm-r"><path d="M252 170 C 282 160, 292 196, 274 210 C 262 219, 248 208, 246 196"/></g>
+          <g class="m-horns">
+            <path d="M94 72 C 80 44, 84 22, 100 10 C 103 32, 113 50, 126 58 Z"/>
+            <path d="M206 72 C 220 44, 216 22, 200 10 C 197 32, 187 50, 174 58 Z"/>
+          </g>
+          <g class="m-body">
+            <path class="body-shape" d="M150 44 C 232 44, 270 104, 268 172 C 266 240, 222 282, 150 282 C 78 282, 34 240, 32 172 C 30 104, 68 44, 150 44 Z"/>
+            <ellipse class="belly" cx="150" cy="240" rx="66" ry="34"/>
+            <g class="spots">
+              <circle cx="76" cy="128" r="9"/>
+              <circle cx="62" cy="156" r="5"/>
+              <circle cx="228" cy="116" r="12"/>
+              <circle cx="240" cy="146" r="6"/>
+            </g>
+            <ellipse class="cheek" cx="74" cy="182" rx="15" ry="9"/>
+            <ellipse class="cheek" cx="226" cy="182" rx="15" ry="9"/>
+            <!-- Grillotine : taches de rousseur -->
+            <g class="g-only g-freckles">
+              <circle cx="64" cy="168" r="2.6"/><circle cx="74" cy="163" r="2.6"/><circle cx="84" cy="168" r="2.6"/>
+              <circle cx="216" cy="168" r="2.6"/><circle cx="226" cy="163" r="2.6"/><circle cx="236" cy="168" r="2.6"/>
+            </g>
+            <!-- Rang 1 : bavoir -->
+            <g class="acc acc-bib">
+              <path d="M100 234 Q 150 250 200 234 L 194 252 Q 186 274 150 278 Q 114 274 106 252 Z"/>
+              <circle class="dot" cx="130" cy="256" r="4"/><circle class="dot" cx="150" cy="264" r="4"/><circle class="dot" cx="170" cy="256" r="4"/>
+            </g>
+          </g>
+
+          <g class="eyes">
+            <g class="eye eye-l">
+              <circle class="eye-white" cx="112" cy="122" r="30"/>
+              <g class="pupil"><circle cx="112" cy="124" r="13"/><circle class="glint" cx="117" cy="118" r="4.5"/></g>
+              <path class="swirl" d="M112 124 m-3 0 a3 3 0 1 1 6 0 a6 6 0 1 1 -12 0 a9 9 0 1 1 18 0 a12 12 0 1 1 -24 0"/>
+              <path class="g-only g-lash" d="M84 111 L 72 106 M89 100 L 80 92 M98 93 L 94 83"/>
+            </g>
+            <g class="eye eye-r">
+              <circle class="eye-white" cx="188" cy="122" r="30"/>
+              <g class="pupil"><circle cx="188" cy="124" r="13"/><circle class="glint" cx="193" cy="118" r="4.5"/></g>
+              <path class="swirl" d="M188 124 m-3 0 a3 3 0 1 1 6 0 a6 6 0 1 1 -12 0 a9 9 0 1 1 18 0 a12 12 0 1 1 -24 0"/>
+              <path class="g-only g-lash" d="M216 111 L 228 106 M211 100 L 220 92 M202 93 L 206 83"/>
+            </g>
+          </g>
+          <g class="brows">
+            <path class="brow brow-l" d="M86 82 Q 110 70 134 80"/>
+            <path class="brow brow-r" d="M166 80 Q 190 70 214 82"/>
+          </g>
+
+          <g class="mouth">
+            <rect class="mouth-inner" x="88" y="160" width="124" height="70" rx="32"/>
+            <ellipse class="tongue" cx="150" cy="216" rx="34" ry="13"/>
+            <g class="teeth-top">
+              <path d="M110 163 L 119 184 L 128 163 Z"/>
+              <path d="M172 163 L 181 184 L 190 163 Z"/>
+            </g>
+            <g class="teeth-bottom">
+              <path d="M134 227 L 141 213 L 148 227 Z"/>
+              <path d="M152 227 L 159 213 L 166 227 Z"/>
+            </g>
+            <path class="drool" d="M196 205 C 196 214, 190 222, 196 230 C 202 222, 196 214, 196 205 Z"/>
+            <path class="tongue-tip" d="M196 196 C 206 196, 216 204, 212 214 C 208 222, 196 218, 194 208 Z"/>
+          </g>
+
+          <!-- Grillotine : mèche bouclée et nœud à pois au pied de la corne droite -->
+          <path class="g-only g-tuft" d="M146 50 C 134 32, 150 14, 167 23 C 176 29, 170 43, 159 41 C 165 34, 159 28, 153 32 C 148 36, 150 43, 155 50 Z"/>
+          <g class="g-only g-bow">
+            <path class="bow-loop" d="M210 68 C 193 46, 171 51, 176 71 C 181 86, 199 83, 210 68 Z"/>
+            <path class="bow-loop" d="M210 68 C 227 46, 249 51, 244 71 C 239 86, 221 83, 210 68 Z"/>
+            <circle class="bow-dot" cx="188" cy="64" r="3.2"/><circle class="bow-dot" cx="193" cy="76" r="2.7"/>
+            <circle class="bow-dot" cx="232" cy="64" r="3.2"/><circle class="bow-dot" cx="227" cy="76" r="2.7"/>
+            <circle class="bow-knot" cx="210" cy="68" r="9"/>
+          </g>
+
+          <!-- Rang 2 : toque de chef ; rang 4 : couronne -->
+          <g class="acc acc-toque">
+            <path d="M116 48 C 100 46, 98 22, 118 22 C 120 6, 144 2, 150 14 C 158 2, 182 6, 182 22 C 202 22, 200 46, 184 48 Z"/>
+            <rect x="116" y="42" width="68" height="16" rx="4"/>
+          </g>
+          <g class="acc acc-crown">
+            <path d="M112 56 L 108 20 L 128 36 L 150 10 L 172 36 L 192 20 L 188 56 Z"/>
+            <circle class="gem" cx="150" cy="42" r="5"/><circle class="gem g2" cx="127" cy="46" r="3.5"/><circle class="gem g2" cx="173" cy="46" r="3.5"/>
+          </g>
+        </g>
+      </svg>
+
+      <div id="zzz" aria-hidden="true"></div>
+
+      <!-- La machine à paquets -->
+      <div id="machine" hidden aria-hidden="true">
+        <svg viewBox="0 0 200 230">
+          <g class="mc-all">
+            <g class="mc-smoke"><circle cx="152" cy="18" r="9"/><circle cx="160" cy="8" r="7"/><circle cx="146" cy="4" r="6"/></g>
+            <rect class="mc-chimney" x="140" y="24" width="24" height="40" rx="3"/>
+            <rect class="mc-chimney-top" x="136" y="20" width="32" height="10" rx="3"/>
+            <path class="mc-hopper" d="M18 22 L 104 22 L 88 66 L 34 66 Z"/>
+            <path class="mc-hopper-in" d="M28 28 L 94 28 L 82 58 L 40 58 Z"/>
+            <g class="mc-feet"><rect x="34" y="196" width="22" height="20" rx="6"/><rect x="138" y="196" width="22" height="20" rx="6"/></g>
+            <rect class="mc-body" x="12" y="62" width="176" height="140" rx="18"/>
+            <rect class="mc-stripe" x="12" y="150" width="176" height="14"/>
+            <circle class="mc-rivet" cx="26" cy="76" r="3.5"/><circle class="mc-rivet" cx="174" cy="76" r="3.5"/>
+            <circle class="mc-rivet" cx="26" cy="190" r="3.5"/><circle class="mc-rivet" cx="174" cy="190" r="3.5"/>
+            <circle class="mc-window" cx="64" cy="108" r="28"/>
+            <g class="mc-gear g1"><path d="M64 88 l4 0 l1 6 l5 2 l5 -4 l3 3 l-4 5 l2 5 l6 1 l0 4 l-6 1 l-2 5 l4 5 l-3 3 l-5 -4 l-5 2 l-1 6 l-4 0 l-1 -6 l-5 -2 l-5 4 l-3 -3 l4 -5 l-2 -5 l-6 -1 l0 -4 l6 -1 l2 -5 l-4 -5 l3 -3 l5 4 l5 -2 Z"/><circle cx="66" cy="108" r="5"/></g>
+            <circle class="mc-gauge" cx="140" cy="104" r="22"/>
+            <path class="mc-gauge-marks" d="M124 104 h5 M156 104 h-5 M140 88 v5 M128.7 92.7 l3.5 3.5 M151.3 92.7 l-3.5 3.5"/>
+            <g class="mc-needle"><path d="M140 104 L 140 86"/><circle cx="140" cy="104" r="4"/></g>
+            <text class="mc-label" x="100" y="161" text-anchor="middle">ZIP-O-MATIC 3000</text>
+            <rect class="mc-slot" x="118" y="172" width="56" height="20" rx="6"/>
+            <circle class="mc-lamp" cx="176" cy="132" r="6"/>
+            <!-- Manivelle, côté Grignotin -->
+            <g class="mc-crank">
+              <circle class="mc-crank-hub" cx="12" cy="120" r="9"/>
+              <g class="mc-crank-arm"><rect x="9" y="96" width="6" height="26" rx="3"/><circle cx="12" cy="96" r="7"/></g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div id="package" hidden>
+        <svg viewBox="0 0 120 110" aria-hidden="true">
+          <path class="box-side" d="M14 40 L60 58 L60 104 L14 86 Z"/>
+          <path class="box-front" d="M60 58 L106 40 L106 86 L60 104 Z"/>
+          <path class="box-top" d="M14 40 L60 22 L106 40 L60 58 Z"/>
+          <path class="ribbon" d="M37 31 L83 49 L83 95 L76 98 L76 52 L30 34 Z"/>
+          <path class="ribbon" d="M83 31 L37 49 L37 95 L44 98 L44 52 L90 34 Z"/>
+          <path class="bow" d="M60 26 C 44 8, 34 22, 52 30 Z M60 26 C 76 8, 86 22, 68 30 Z"/>
+          <text x="84" y="76" class="zip-label">ZIP</text>
+        </svg>
+        <div class="package-name"></div>
+      </div>
+
+      <!-- Lanceur de nuages : envoi S3 -->
+      <div id="launch" hidden aria-hidden="true">
+        <div id="cloud">
+          <svg viewBox="0 0 170 104">
+            <g class="cl-all">
+              <path class="cl-body" d="M36 92 C 12 92, 6 64, 30 58 C 24 34, 54 22, 70 38 C 76 12, 120 10, 124 38 C 146 28, 168 48, 154 68 C 172 76, 160 98, 140 94 Z"/>
+              <path class="cl-shine" d="M44 52 C 46 42, 56 38, 64 42"/>
+              <circle class="cl-cheek" cx="66" cy="74" r="6"/><circle class="cl-cheek" cx="114" cy="74" r="6"/>
+              <g class="cl-eyes"><ellipse cx="78" cy="64" rx="4" ry="5.5"/><ellipse cx="102" cy="64" rx="4" ry="5.5"/></g>
+              <path class="cl-happy" d="M73 66 Q78 58 83 66 M97 66 Q102 58 107 66"/>
+              <ellipse class="cl-mouth" cx="90" cy="78" rx="8" ry="6"/>
+            </g>
+          </svg>
+        </div>
+        <div id="lpad">
+          <div id="rocket">
+            <svg viewBox="0 0 80 176">
+              <g class="rk-flame">
+                <path class="rk-flame-out" d="M27 128 Q 40 200 53 128 Z"/>
+                <path class="rk-flame-in" d="M32 128 Q 40 172 48 128 Z"/>
+              </g>
+              <g class="rk-ship">
+                <path class="rk-fin" d="M24 90 L 5 132 L 25 124 Z"/>
+                <path class="rk-fin" d="M56 90 L 75 132 L 55 124 Z"/>
+                <path class="rk-nozzle" d="M27 124 H 53 L 50 132 H 30 Z"/>
+                <path class="rk-body" d="M40 6 C 63 26, 63 74, 57 124 L 23 124 C 17 74, 17 26, 40 6 Z"/>
+                <path class="rk-nose" d="M40 6 C 49 14, 55 25, 58 37 L 22 37 C 25 25, 31 14, 40 6 Z"/>
+                <rect class="rk-stripe" x="20" y="104" width="40" height="9"/>
+                <circle class="rk-window" cx="40" cy="62" r="14"/>
+                <g class="rk-box">
+                  <rect x="32.5" y="56" width="15" height="13" rx="2"/>
+                  <path d="M40 56 V 69 M32.5 62 H 47.5"/>
+                </g>
+                <circle class="rk-glint" cx="35" cy="56" r="3"/>
+                <text class="rk-label" x="40" y="95" text-anchor="middle">S3</text>
+              </g>
+            </svg>
+          </div>
+          <svg class="pad-base" viewBox="0 0 120 34">
+            <path class="pad-leg" d="M22 14 L 12 32 M98 14 L 108 32"/>
+            <rect class="pad-top" x="8" y="6" width="104" height="12" rx="5"/>
+            <path class="pad-hazard" d="M20 6 l-8 12 M36 6 l-8 12 M52 6 l-8 12 M68 6 l-8 12 M84 6 l-8 12 M100 6 l-8 12 M116 6 l-8 12"/>
+          </svg>
+        </div>
+        <div id="chute" hidden>
+          <svg viewBox="0 0 90 112">
+            <g class="ch-canopy">
+              <path class="ch-silk" d="M6 42 C 6 6, 84 6, 84 42 Q 71 33, 58 42 Q 45 33, 32 42 Q 19 33, 6 42 Z"/>
+              <path class="ch-band" d="M32 42 C 30 22, 38 10, 45 9 C 52 10, 60 22, 58 42 Q 45 33, 32 42 Z"/>
+            </g>
+            <path class="ch-lines" d="M8 42 L 36 80 M32 42 L 41 80 M58 42 L 49 80 M82 42 L 54 80"/>
+            <rect class="ch-tag" x="22" y="78" width="46" height="28" rx="9"/>
+            <g class="ch-link" transform="rotate(-32 45 92)"><rect x="30" y="87" width="17" height="10" rx="5"/><rect x="43" y="87" width="17" height="10" rx="5"/></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel" class="card">
+      <!-- En attente -->
+      <div class="view" data-view="empty">
+        <div class="drop-hint">
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 52"><path d="M4 10 C4 6 6 4 10 4 H24 L30 10 H54 C58 10 60 12 60 16 V44 C60 47 58 48 55 48 H9 C6 48 4 47 4 44 Z"/></svg>
+          </div>
+          <p><strong data-i18n="dropStrong"></strong><span data-i18n="dropRest"></span></p>
+          <p class="muted" data-i18n="or"></p>
+          <button id="btnPick" class="btn btn-sun" data-i18n="choose"></button>
+        </div>
+        <p id="finderTip" class="tip" hidden><span data-i18n="tip"></span> <button id="btnFinderTip" class="link" data-i18n="tipFinder"></button></p>
+      </div>
+
+      <!-- Reniflé -->
+      <div class="view" data-view="scanned" hidden>
+        <div class="folder-chip">
+          <span id="chipIcon" class="kind-icon kind-dir" aria-hidden="true"></span>
+          <span id="folderName" class="folder-name"></span>
+          <button id="btnAdd" class="link" data-i18n="add"></button>
+          <button id="btnClear" class="link link-muted" data-i18n="clear"></button>
+        </div>
+        <ul id="itemList" hidden></ul>
+        <div class="summary">
+          <span id="junkCount" class="big-number">0</span>
+          <span id="junkText" class="summary-text"></span>
+        </div>
+        <details id="junkDetails">
+          <summary data-i18n="menuOfDay"></summary>
+          <ul id="junkGroups"></ul>
+        </details>
+        <p id="notes" class="notes"></p>
+        <div id="scanActions" class="actions">
+          <button id="btnClean" class="btn btn-tomato"><span class="btn-title" data-i18n="cleanTitle"></span><span class="btn-sub"></span></button>
+          <button id="btnZip" class="btn btn-mint"><span class="btn-title"></span><span class="btn-sub"></span></button>
+        </div>
+        <button id="btnSend" class="btn btn-sky btn-wide"><span class="btn-title"><span class="cloud-ico" aria-hidden="true"></span><span data-i18n="sendTitle"></span></span><span class="btn-sub"></span></button>
+        <div id="destRow" class="dest"><span data-i18n="destIn"></span> <button id="btnDest" class="link dest-path"></button></div>
+      </div>
+
+      <!-- Au travail -->
+      <div class="view" data-view="busy" hidden>
+        <p id="busyText" class="busy-text"></p>
+        <div class="progress"><div id="bar" class="bar"></div></div>
+        <p id="busyDetail" class="muted small ellipsis">&nbsp;</p>
+        <p class="center"><button id="btnBusyCancel" class="btn btn-sun btn-small busy-cancel" hidden></button></p>
+      </div>
+
+      <!-- Le ventre de Grignotin -->
+      <div class="view" data-view="stats" hidden>
+        <h2 class="view-title" data-i18n="bellyTitle"></h2>
+        <div class="rank"><span class="rank-label" data-i18n="rank"></span><strong id="rankTitle"></strong></div>
+        <div class="progress small-progress"><div id="rankBar" class="bar bar-sun"></div></div>
+        <p id="rankNext" class="muted small center"></p>
+        <div class="wardrobe">
+          <span class="wardrobe-title" data-i18n="wardrobeTitle"></span>
+          <div id="wardrobe" class="wardrobe-row"></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><span id="stCrumbs" class="stat-n"></span><span class="stat-l" data-i18n="stCrumbs"></span></div>
+          <div class="stat"><span id="stBytes" class="stat-n"></span><span class="stat-l" data-i18n="stBytes"></span></div>
+          <div class="stat"><span id="stZips" class="stat-n"></span><span class="stat-l" data-i18n="stZips"></span></div>
+          <div class="stat"><span id="stCleans" class="stat-n"></span><span class="stat-l" data-i18n="stCleans"></span></div>
+        </div>
+        <div class="ach-head"><span data-i18n="achievementsTitle"></span> <span id="achCount" class="muted"></span></div>
+        <div id="achGrid" class="ach-grid"></div>
+        <p id="achHint" class="muted small center ach-hint">&nbsp;</p>
+        <div class="actions single"><button class="btn btn-sun btn-back" data-i18n="back"></button></div>
+      </div>
+
+      <!-- Terminé -->
+      <div class="view" data-view="done" hidden>
+        <h2 id="doneTitle"></h2>
+        <p id="doneText"></p>
+        <div id="doneActions" class="actions">
+          <button id="btnDoneMain" class="btn btn-mint"></button>
+          <button id="btnShare" class="btn btn-pink" data-i18n="share"></button>
+          <button id="btnDoneSend" class="btn btn-sky" data-i18n="sendShort" hidden></button>
+          <button id="btnAgain" class="btn btn-sun" data-i18n="another"></button>
+        </div>
+      </div>
+
+      <!-- Réglages -->
+      <div class="view" data-view="settings" hidden>
+        <h2 class="view-title" data-i18n="settingsTitle"></h2>
+        <div class="lang-row">
+          <span class="row-group"><span class="lang-label" data-i18n="optLang"></span>
+          <div class="seg" id="langSeg" role="radiogroup">
+            <button data-lang="auto" data-i18n="langAuto"></button>
+            <button data-lang="fr">Français</button>
+            <button data-lang="en">English</button>
+          </div></span>
+          <span class="row-group"><span class="lang-label" data-i18n="optWho"></span>
+          <div class="seg" id="whoSeg" role="radiogroup">
+            <button data-who="grignotin">Grignotin</button>
+            <button data-who="grillotine">Grillotine</button>
+          </div></span>
+        </div>
+        <div class="vol-row">
+          <label class="vol"><span class="vol-ico" aria-hidden="true">🔔</span><span data-i18n="volSfx"></span><input type="range" id="volSfx" min="0" max="100" step="5"><output id="volSfxOut"></output></label>
+          <label class="vol"><span class="vol-ico" aria-hidden="true">💬</span><span data-i18n="volVoice"></span><input type="range" id="volVoice" min="0" max="100" step="5"><output id="volVoiceOut"></output></label>
+        </div>
+        <div class="opt-grid">
+          <label class="opt"><input type="checkbox" data-opt="winSafe"><span class="switch"></span><span class="opt-txt"><b data-i18n="optWinSafe"></b><small data-i18n="optWinSafeD"></small></span></label>
+          <label class="opt"><input type="checkbox" data-opt="winJunk"><span class="switch"></span><span class="opt-txt"><b data-i18n="optWinJunk"></b><small data-i18n="optWinJunkD"></small></span></label>
+          <label class="opt danger"><input type="checkbox" data-opt="hiddenAll"><span class="switch"></span><span class="opt-txt"><b data-i18n="optHidden"></b><small data-i18n="optHiddenD"></small></span></label>
+          <label class="opt"><input type="checkbox" data-opt="usbPrompt"><span class="switch"></span><span class="opt-txt"><b data-i18n="optUsb"></b><small data-i18n="optUsbD"></small></span></label>
+          <label class="opt"><input type="checkbox" data-opt="tray"><span class="switch"></span><span class="opt-txt"><b data-i18n="optTray"></b><small data-i18n="optTrayD"></small></span></label>
+          <div class="opt opt-finder"><span class="finder-ico" aria-hidden="true"></span><span class="opt-txt"><b data-i18n="optFinder"></b><small id="finderRow"></small></span></div>
+          <div class="opt opt-s3"><span class="cloud-ico big" aria-hidden="true"></span><span class="opt-txt"><b data-i18n="s3Title"></b><small id="s3Row"></small></span><span class="opt-btns"><button id="btnS3Msg" class="btn btn-pink btn-small" data-i18n="s3Message"></button><button id="btnS3Setup" class="btn btn-sky btn-small" data-i18n="s3Configure"></button></span></div>
+        </div>
+        <div class="actions single"><button class="btn btn-sun btn-back" data-i18n="back"></button></div>
+      </div>
+
+      <!-- Aide -->
+      <div class="view" data-view="help" hidden>
+        <h2 class="view-title" data-i18n="helpTitle"></h2>
+        <p class="help-intro" data-i18n="helpIntro"></p>
+        <ol class="help-steps">
+          <li><span class="step-n">1</span><b data-i18n="help1T"></b><span data-i18n="help1"></span></li>
+          <li><span class="step-n">2</span><b data-i18n="help2T"></b><span data-i18n="help2"></span></li>
+          <li><span class="step-n">3</span><b data-i18n="help3T"></b><span data-i18n="help3"></span></li>
+        </ol>
+        <div class="help-s3"><span class="cloud-ico big" aria-hidden="true"></span><span class="help-s3-txt"><b data-i18n="help4T"></b><span data-i18n="help4"></span></span><button id="btnHelpS3" class="btn btn-sky btn-small" data-i18n="s3Configure"></button></div>
+        <p class="help-small" data-i18n="helpEats"></p>
+        <p class="help-small" data-i18n="helpTips"></p>
+        <div class="actions single"><button class="btn btn-sun btn-back" data-i18n="gotIt"></button></div>
+      </div>
+
+      <!-- Mise à jour disponible -->
+      <div class="view" data-view="update" hidden>
+        <h2 class="view-title"><span class="upd-ico" aria-hidden="true">🎁</span> <span data-i18n="updTitle"></span></h2>
+        <p class="upd-lead" id="updLead"></p>
+        <div class="upd-notes" id="updNotes" hidden></div>
+        <p class="help-small" data-i18n="updFine"></p>
+        <div class="actions"><button class="btn btn-sun btn-back" data-i18n="updLater"></button><button id="btnUpdGo" class="btn btn-pink" data-i18n="updDownload"></button></div>
+      </div>
+
+      <!-- Paquets récents -->
+      <div class="view" data-view="history" hidden>
+        <div class="seg tabs" id="historyTabs" role="tablist">
+          <button data-tab="packages" class="on" data-i18n="tabPackages"></button>
+          <button data-tab="uploads" data-i18n="tabUploads"></button>
+        </div>
+        <div data-pane="packages">
+          <ul id="historyList" class="h-list"></ul>
+          <p id="historyEmpty" class="muted center" data-i18n="historyEmpty" hidden></p>
+        </div>
+        <div data-pane="uploads" hidden>
+          <ul id="uploadsList" class="h-list"></ul>
+          <p id="uploadsEmpty" class="muted center" data-i18n="uploadsEmpty" hidden></p>
+        </div>
+        <div class="actions single"><button class="btn btn-sun btn-back" data-i18n="back"></button></div>
+      </div>
+
+      <!-- Envoi par lien : préparation -->
+      <div class="view" data-view="send" hidden>
+        <h2 class="view-title"><span class="cloud-ico" aria-hidden="true"></span> <span data-i18n="sendTitle"></span></h2>
+        <ul id="sendList" class="send-list"></ul>
+        <p id="sendNote" class="notes center"></p>
+        <div id="sendReady">
+          <div class="dur-row"><span data-i18n="linkValid"></span>
+            <div class="seg" id="durSeg" role="radiogroup">
+              <button data-dur="3600" data-i18n="dur1h"></button><button data-dur="86400" data-i18n="dur24h"></button><button data-dur="259200" data-i18n="dur3d"></button><button data-dur="604800" data-i18n="dur7d"></button>
+            </div>
+          </div>
+          <p id="sendWhere" class="muted small center"></p>
+          <p class="center send-msg"><button id="btnSendMsg" class="link" data-i18n="editMailMsg"></button></p>
+          <div class="actions">
+            <button id="btnSendCancel" class="btn btn-sun" data-i18n="cancel"></button>
+            <button id="btnSendGo" class="btn btn-sky"></button>
+          </div>
+        </div>
+        <div id="sendNeedSetup" hidden>
+          <p class="usb-text" data-i18n="s3NotReady"></p>
+          <div class="actions">
+            <button class="btn btn-sun btn-send-cancel" data-i18n="cancel"></button>
+            <button id="btnSendSetup" class="btn btn-sky" data-i18n="s3Configure"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Envoi par lien : envoyé -->
+      <div class="view" data-view="sent" hidden>
+        <h2 id="sentTitle" class="view-title"></h2>
+        <p id="sentText" class="center small"></p>
+        <div class="link-box"><span class="link-ico" aria-hidden="true"></span><input id="sentLink" readonly spellcheck="false"></div>
+        <div class="actions three">
+          <button id="btnMail" class="btn btn-mint" data-i18n="mail"></button>
+          <button id="btnCopyLink" class="btn btn-sun"></button>
+          <button id="btnShareLink" class="btn btn-pink" data-i18n="share"></button>
+        </div>
+        <p class="center sent-links"><button id="btnSentDone" class="link link-muted" data-i18n="sentDone"></button><button id="btnSentUploads" class="link link-muted" data-i18n="myUploads"></button><button id="btnSentMsg" class="link link-muted" data-i18n="editMailMsg"></button></p>
+      </div>
+
+      <!-- Réglages : envoi S3 et partage -->
+      <div class="view" data-view="s3" hidden>
+        <h2 class="view-title" data-i18n="s3Title"></h2>
+        <div class="seg tabs" id="s3Tabs" role="tablist">
+          <button data-tab="storage" class="on" data-i18n="tabStorage"></button>
+          <button data-tab="share" data-i18n="tabShare"></button>
+        </div>
+        <div class="form" data-pane="storage">
+          <label class="field"><span data-i18n="fProvider"></span>
+            <select id="fProvider">
+              <option value="aws">Amazon S3</option><option value="b2">Backblaze B2</option><option value="r2">Cloudflare R2</option>
+              <option value="wasabi">Wasabi</option><option value="scaleway">Scaleway</option><option value="ovh">OVHcloud</option>
+              <option value="other" data-i18n="providerOther"></option>
+            </select></label>
+          <label class="field"><span data-i18n="fRegion"></span><input id="fRegion" spellcheck="false" autocomplete="off"></label>
+          <label class="field wide"><span data-i18n="fEndpoint"></span><input id="fEndpoint" spellcheck="false" autocomplete="off"></label>
+          <label class="field"><span data-i18n="fBucket"></span><input id="fBucket" spellcheck="false" autocomplete="off"></label>
+          <label class="field"><span data-i18n="fPrefix"></span><input id="fPrefix" spellcheck="false" autocomplete="off"></label>
+          <label class="field"><span data-i18n="fKeyId"></span><input id="fKeyId" spellcheck="false" autocomplete="off"></label>
+          <label class="field"><span data-i18n="fSecret"></span><input id="fSecret" type="password" spellcheck="false" autocomplete="new-password"></label>
+          <p class="form-note wide" data-i18n="s3Note"></p>
+        </div>
+        <div class="form" data-pane="share" hidden>
+          <label class="field"><span data-i18n="fName"></span><input id="fName" autocomplete="off"></label>
+          <label class="field"><span data-i18n="fEmail"></span><input id="fEmail" type="email" spellcheck="false" autocomplete="off"></label>
+          <label class="field wide"><span data-i18n="fMessage"></span><textarea id="fMessage" rows="2"></textarea></label>
+          <div class="field wide"><span data-i18n="fDuration"></span>
+            <div class="seg" id="defDurSeg" role="radiogroup">
+              <button data-dur="3600" data-i18n="dur1h"></button><button data-dur="86400" data-i18n="dur24h"></button><button data-dur="259200" data-i18n="dur3d"></button><button data-dur="604800" data-i18n="dur7d"></button>
+            </div>
+          </div>
+          <div class="mail-preview wide" aria-live="polite">
+            <span class="pv-title" data-i18n="pvTitle"></span>
+            <b id="pvSubject"></b>
+            <pre id="pvBody"></pre>
+          </div>
+        </div>
+        <p id="s3Status" class="s3-status center small">&nbsp;</p>
+        <div class="actions three">
+          <button id="btnS3Back" class="btn btn-sun" data-i18n="back"></button>
+          <button id="btnS3Test" class="btn btn-pink" data-i18n="test"></button>
+          <button id="btnS3Save" class="btn btn-mint" data-i18n="save"></button>
+        </div>
+      </div>
+
+      <!-- Clé USB -->
+      <div class="view" data-view="usb" hidden>
+        <div class="usb-head">
+          <span class="usb-ico" aria-hidden="true"></span>
+          <div><h2 data-i18n="usbTitle"></h2><p id="usbDesc" class="muted small"></p></div>
+        </div>
+        <p id="usbText" class="usb-text"></p>
+        <label class="opt opt-inline"><input type="checkbox" id="usbSpotlight" checked><span class="switch"></span><span class="opt-txt"><b data-i18n="usbSpotlight"></b></span></label>
+        <div class="actions">
+          <button id="btnUsbGo" class="btn btn-tomato"></button>
+          <button id="btnUsbAlt" class="btn btn-mint"></button>
+        </div>
+        <p class="center"><button id="btnUsbLater" class="link link-muted" data-i18n="usbLater"></button></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footbar">
+      <label class="toggle"><input type="checkbox" id="optSound"><span class="switch"></span><span data-i18n="sound"></span></label>
+      <label class="toggle"><input type="checkbox" id="optVoice"><span class="switch"></span><span data-i18n="voice"></span></label>
+      <div class="seg seg-mini" id="langMini" role="radiogroup" aria-label="Langue / Language">
+        <button data-lang="fr">FR</button><button data-lang="en">EN</button>
+      </div>
+      <button id="btnSettings" class="foot-btn"><span class="gear" aria-hidden="true">⚙︎</span> <span data-i18n="settings"></span></button>
+      <button id="btnHelp2" class="foot-btn"><span class="info-dot" aria-hidden="true">i</span> <span data-i18n="help"></span></button>
+    </div>
+    <div class="copyright"><span data-i18n="copyright"></span> · <button id="btnSite" class="site-link">ebsoft.studio</button> · <button id="appVersion" class="app-version" type="button"></button></div>
+  </footer>
+
+  <div id="toast" class="toast" hidden><span class="toast-ico"></span><span class="toast-txt"><b class="toast-title"></b><span class="toast-sub"></span></span></div>
+
+  <div id="game" hidden>
+    <div class="game-hud">
+      <span><span data-i18n="gameScore"></span> <b id="gScore">0</b></span>
+      <span><span data-i18n="gameTime"></span> <b id="gTime">30</b></span>
+      <span><span data-i18n="gameBest"></span> <b id="gBest">0</b></span>
+      <button id="gStop" class="link" data-i18n="gameStop"></button>
+    </div>
+  </div>
+
+  <div id="dropFrame" aria-hidden="true"></div>
+  <div id="fx" aria-hidden="true"></div>
+
+  <script src="i18n.js"></script>
+  <script src="sfx.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

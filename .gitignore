@@ -1,0 +1,18 @@
+node_modules/
+dist/
+release/
+.DS_Store
+.claude/
+*.log
+
+# Secrets : ne jamais publier
+.openai-key
+.env
+
+# Site : données du serveur et paquets (déposés à la publication)
+siteweb/stats/
+siteweb/telechargements/**/*.dmg
+
+# Paquets
+*.dmg
+*.zip

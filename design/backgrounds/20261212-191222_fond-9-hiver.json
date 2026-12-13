@@ -1,0 +1,30 @@
+{
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "A cheerful cartoon winter cabin interior seen from a low angle. A frosted window with gently falling snowflakes at the top, a cozy fireplace with a crackling fire along the left edge, a decorated little fir tree with round ornaments along the right edge, a plate of gingerbread cookies in the bottom-left corner, a steaming mug of hot chocolate with marshmallows in the bottom-right corner, cookie crumbs and a knitted scarf along the bottom edge, soft wintry blue and warm amber light.\nStyle: flat cartoon illustration used as the full-window background of a playful desktop app. Thick dark-purple ink outlines (#2a1745), bold flat colors with simple two-tone cel shading, warm saturated palette of sunny yellow, peach, candy pink, mint green and violet, chunky rounded shapes, joyful kids-TV animation vibe, clean and uncluttered. Vertical portrait composition. Composition constraint: keep a calm, low-detail zone in the middle of the image (roughly the central 60% of the width, from 12% to 88% of the height) made of soft large shapes and gentle gradients, because a cartoon monster mascot and a white interface card will be placed on top of it; put all the funny details along the left and right edges, the top band and the bottom corners. Absolutely no text, no letters, no numbers, no logos, no brand marks, no people, no monster character in the center.\n",
+  "size": "1152x1536",
+  "quality": "medium",
+  "n": 1,
+  "output_format": "webp",
+  "output_compression": 85,
+  "references": [],
+  "mask": null,
+  "created": "20261212-191222",
+  "files": [
+    "20261212-191222_fond-9-hiver.webp"
+  ],
+  "usage": {
+    "input_tokens": 294,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 294
+    },
+    "output_tokens": 408,
+    "output_tokens_details": {
+      "image_tokens": 408,
+      "text_tokens": 0
+    },
+    "total_tokens": 702
+  },
+  "cost_usd_estimate": 0.0137,
+  "revised_prompt": []
+}

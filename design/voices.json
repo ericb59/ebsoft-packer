@@ -1,0 +1,112 @@
+{
+  "model": "gpt-4o-mini-tts",
+  "voice": "fable",
+  "character": "You are Grignotin, a small round purple cartoon monster who loves eating crumbs. Voice: high-pitched, slightly squeaky, with a cute little gravelly growl, like a character from a children's animated TV show. Very expressive, playful, comical, bouncy and fast. Keep it short and punchy, no pause before speaking.",
+  "lines": {
+    "hello": {
+      "fr": "Salut ! Moi, c'est Grignotin !",
+      "en": "Hi there! I'm Grignotin!",
+      "emotion": "cheerful and friendly"
+    },
+    "hello_g": {
+      "fr": "Salut ! Moi, c'est Grillotine !",
+      "en": "Hi there! I'm Grillotine!",
+      "emotion": "cheerful, friendly and a little mischievous"
+    },
+    "hungry": {
+      "fr": "Ooooh ! À manger !",
+      "en": "Ooooh! Food!",
+      "emotion": "greedy, excited, mouth watering"
+    },
+    "yum": {
+      "fr": "Miam !",
+      "en": "Yum!",
+      "emotion": "delighted"
+    },
+    "nomnom": {
+      "fr": "Nom nom nom nom !",
+      "en": "Nom nom nom nom!",
+      "emotion": "munching with a full mouth, gleeful"
+    },
+    "pardon": {
+      "fr": "Oups ! Pardon !",
+      "en": "Oops! Excuse me!",
+      "emotion": "a bit embarrassed, just burped"
+    },
+    "tada": {
+      "fr": "Et voilà ! Tout propre !",
+      "en": "Ta-da! All clean!",
+      "emotion": "proud and triumphant"
+    },
+    "package": {
+      "fr": "Paquet prêt !",
+      "en": "Package ready!",
+      "emotion": "proud, like a delivery announcement"
+    },
+    "machine": {
+      "fr": "Hop, dans la machine !",
+      "en": "Into the machine!",
+      "emotion": "enthusiastic, busy worker"
+    },
+    "ohno": {
+      "fr": "Oh non…",
+      "en": "Oh no...",
+      "emotion": "sad and disappointed, deflated"
+    },
+    "tickle": {
+      "fr": "Hihi ! Ça chatouille !",
+      "en": "Hehe! That tickles!",
+      "emotion": "giggling uncontrollably"
+    },
+    "levelup": {
+      "fr": "Niveau supérieur ! Youpi !",
+      "en": "Level up! Woo-hoo!",
+      "emotion": "super excited, cheering"
+    },
+    "achievement": {
+      "fr": "Succès débloqué !",
+      "en": "Achievement unlocked!",
+      "emotion": "excited and proud"
+    },
+    "yawn": {
+      "fr": "Aaaah… une petite sieste…",
+      "en": "Yaaawn... just a little nap...",
+      "emotion": "very sleepy, yawning"
+    },
+    "huh": {
+      "fr": "Hein ? Quoi ? Je dormais pas !",
+      "en": "Huh? What? I wasn't sleeping!",
+      "emotion": "startled, just woken up, flustered"
+    },
+    "seasick": {
+      "fr": "Ouh là là… j'ai le mal de mer…",
+      "en": "Whoa... I'm seasick...",
+      "emotion": "queasy and wobbly, about to be sick"
+    },
+    "usb": {
+      "fr": "Une clé USB ! Je la nettoie ?",
+      "en": "A USB drive! Shall I clean it?",
+      "emotion": "curious and eager"
+    },
+    "game": {
+      "fr": "Attrape les miettes !",
+      "en": "Catch the crumbs!",
+      "emotion": "playful, starting a game"
+    },
+    "yuck": {
+      "fr": "Beurk ! C'était un vrai fichier !",
+      "en": "Yuck! That was a real file!",
+      "emotion": "disgusted, spitting out"
+    },
+    "liftoff": {
+      "fr": "Décollage !",
+      "en": "Liftoff!",
+      "emotion": "shouting like an overexcited cartoon astronaut"
+    },
+    "cloud": {
+      "fr": "Hop, dans les nuages ! Le lien est prêt !",
+      "en": "Up in the clouds! Your link is ready!",
+      "emotion": "amazed and proud, a little breathless"
+    }
+  }
+}

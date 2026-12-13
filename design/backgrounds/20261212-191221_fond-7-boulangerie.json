@@ -1,0 +1,30 @@
+{
+  "model": "gpt-image-2.5-sunburst",
+  "prompt": "A cheerful cartoon bakery seen from a low angle. A warm brick oven with a glowing arched mouth at the top-left, wooden shelves along the right edge loaded with baguettes, croissants and round loaves, a flour sack tipped over in the bottom-left corner with a little cloud of flour, a basket of brioches in the bottom-right corner, a rolling pin and scattered bread crumbs along the bottom edge, soft cream and honey tones on the back wall.\nStyle: flat cartoon illustration used as the full-window background of a playful desktop app. Thick dark-purple ink outlines (#2a1745), bold flat colors with simple two-tone cel shading, warm saturated palette of sunny yellow, peach, candy pink, mint green and violet, chunky rounded shapes, joyful kids-TV animation vibe, clean and uncluttered. Vertical portrait composition. Composition constraint: keep a calm, low-detail zone in the middle of the image (roughly the central 60% of the width, from 12% to 88% of the height) made of soft large shapes and gentle gradients, because a cartoon monster mascot and a white interface card will be placed on top of it; put all the funny details along the left and right edges, the top band and the bottom corners. Absolutely no text, no letters, no numbers, no logos, no brand marks, no people, no monster character in the center.\n",
+  "size": "1152x1536",
+  "quality": "medium",
+  "n": 1,
+  "output_format": "webp",
+  "output_compression": 85,
+  "references": [],
+  "mask": null,
+  "created": "20261212-191221",
+  "files": [
+    "20261212-191221_fond-7-boulangerie.webp"
+  ],
+  "usage": {
+    "input_tokens": 289,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 289
+    },
+    "output_tokens": 408,
+    "output_tokens_details": {
+      "image_tokens": 408,
+      "text_tokens": 0
+    },
+    "total_tokens": 697
+  },
+  "cost_usd_estimate": 0.0137,
+  "revised_prompt": []
+}
